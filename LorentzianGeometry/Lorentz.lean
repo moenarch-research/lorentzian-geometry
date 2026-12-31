@@ -66,6 +66,7 @@ def lorentzGroup (B : BilinForm ℝ V) : Subgroup (V ≃ₗ[ℝ] V) where
 
 variable {B : BilinForm ℝ V} {t u v w x y : V}
 
+/-- A linear equivalence is a Lorentz transformation if it preserves all products. -/
 theorem mem_lorentzGroup {f : V ≃ₗ[ℝ] V} :
     f ∈ lorentzGroup B ↔ ∀ u v, B (f u) (f v) = B u v := Iff.rfl
 
@@ -100,6 +101,8 @@ def orthochronous (ht : Timelike B t) : Subgroup (V ≃ₗ[ℝ] V) where
     rw [apply_inv_self] at this
     rw [hB.symm, ← this]; exact hf.2⟩
 
+/-- A Lorentz transformation is orthochronous if it takes `t` to a vector with the time orientation
+of `t`. -/
 theorem mem_orthochronous (ht : Timelike B t) {f : V ≃ₗ[ℝ] V} :
     f ∈ hB.orthochronous ht ↔ f ∈ lorentzGroup B ∧ 0 < B t (f t) := Iff.rfl
 
@@ -110,6 +113,7 @@ theorem orthochronous_or_neg (ht : Timelike B t) {f : V ≃ₗ[ℝ] V} (hf : f �
   have h1 : Timelike B (f t) := by rw [Timelike, hf]; exact ht
   simpa [mem_orthochronous, hf, hn, SameOrientation] using hB.sameOrientation_or ht h1
 
+/-- An orthochronous transformation preserves the time cone in both directions. -/
 theorem map_mem_timeCone_iff (ht : Timelike B t) {f : V ≃ₗ[ℝ] V} (hf : f ∈ hB.orthochronous ht) :
     f v ∈ timeCone B t ↔ v ∈ timeCone B t := by
   refine ⟨fun h => ?_, hB.map_mem_timeCone ht hf.1 hf.2⟩
@@ -117,6 +121,7 @@ theorem map_mem_timeCone_iff (ht : Timelike B t) {f : V ≃ₗ[ℝ] V} (hf : f �
   have := hB.map_mem_timeCone ht hi.1 hi.2 h
   rwa [inv_apply_self] at this
 
+/-- An orthochronous transformation preserves the causal cone in both directions. -/
 theorem map_mem_causalCone_iff (ht : Timelike B t) {f : V ≃ₗ[ℝ] V}
     (hf : f ∈ hB.orthochronous ht) : f v ∈ causalCone B t ↔ v ∈ causalCone B t := by
   have key : ∀ {f : V ≃ₗ[ℝ] V} {v}, f ∈ hB.orthochronous ht → v ∈ causalCone B t →
@@ -289,10 +294,12 @@ noncomputable def boost (B : BilinForm ℝ V) (e n : V) (φ : ℝ) : V →ₗ[�
 
 variable {e n : V}
 
+/-- The boost as a formula: only the components along `e` and `n` change. -/
 theorem boost_apply (φ : ℝ) (v : V) :
     boost B e n φ v = v + ((Real.cosh φ - 1) * B e v - Real.sinh φ * B n v) • e +
       (Real.sinh φ * B e v - (Real.cosh φ - 1) * B n v) • n := by simp [boost]
 
+/-- The boost with rapidity zero is the identity. -/
 @[simp]
 theorem boost_zero : boost B e n 0 = LinearMap.id := by ext v; simp [boost_apply]
 
@@ -305,10 +312,12 @@ section Boost
 variable (hB : B.IsSymm) (h : IsPlaneFrame B e n)
 include hB h
 
+/-- The image of the timelike unit vector of the plane. -/
 theorem boost_left (φ : ℝ) : boost B e n φ e = Real.cosh φ • e + Real.sinh φ • n := by
   rw [boost_apply, h.sq_left, hB.eq n e, h.orthogonal]; module
 
 omit hB in
+/-- The image of the spacelike unit vector of the plane. -/
 theorem boost_right (φ : ℝ) : boost B e n φ n = Real.sinh φ • e + Real.cosh φ • n := by
   rw [boost_apply, h.sq_right, h.orthogonal]; module
 
@@ -336,6 +345,7 @@ noncomputable def boostEquiv (φ : ℝ) : V ≃ₗ[ℝ] V :=
     (by rw [← boost_add hB h, add_neg_cancel, boost_zero])
     (by rw [← boost_add hB h, neg_add_cancel, boost_zero])
 
+/-- The linear equivalence `boostEquiv` acts as the boost. -/
 @[simp]
 theorem boostEquiv_apply (φ : ℝ) (v : V) : boostEquiv hB h φ v = boost B e n φ v := rfl
 
@@ -355,6 +365,7 @@ noncomputable def boostHom : Multiplicative ℝ →* lorentzGroup B where
   map_one' := by ext v; simp
   map_mul' φ ψ := by ext v; simp [boost_add hB h]
 
+/-- The homomorphism `boostHom` takes a rapidity to its boost. -/
 theorem boostHom_apply (φ : ℝ) (v : V) :
     (boostHom hB h (Multiplicative.ofAdd φ) : V ≃ₗ[ℝ] V) v = boost B e n φ v := rfl
 

@@ -56,13 +56,17 @@ def CausalLE (B : BilinForm ℝ V) (t x y : V) : Prop := y - x ∈ causalCone B 
 
 variable {B : BilinForm ℝ V} {t u x y z : V}
 
+/-- Chronological precedence implies causal precedence. -/
 theorem Chron.causalLE (h : Chron B t x y) : CausalLE B t x y := timeCone_subset_causalCone h
 
+/-- Every event causally precedes itself. -/
 theorem CausalLE.refl (x : V) : CausalLE B t x x := by simp [CausalLE]
 
+/-- No event chronologically precedes itself. -/
 theorem Chron.irrefl (x : V) : ¬ Chron B t x x := by
   rw [Chron, sub_self]; exact zero_notMem_timeCone
 
+/-- If one event chronologically precedes another, the two are different. -/
 theorem Chron.ne (h : Chron B t x y) : x ≠ y := by rintro rfl; exact Chron.irrefl _ h
 
 /-- Both relations are invariant under translations. -/
@@ -77,11 +81,13 @@ namespace IsLorentzian
 variable (hB : IsLorentzian B)
 include hB
 
+/-- Causal precedence is transitive. -/
 theorem causalLE_trans (ht : Timelike B t) (h : CausalLE B t x y) (h' : CausalLE B t y z) :
     CausalLE B t x z := by
   have := hB.add_mem_causalCone ht h' h
   rwa [sub_add_sub_cancel] at this
 
+/-- Two events that causally precede each other are equal. -/
 theorem causalLE_antisymm (ht : Timelike B t) (h : CausalLE B t x y) (h' : CausalLE B t y x) :
     x = y := by
   have := hB.eq_zero_of_mem_of_neg_mem ht h (by rwa [neg_sub])
@@ -99,6 +105,7 @@ theorem chron_of_causalLE_of_chron (ht : Timelike B t) (h : CausalLE B t x y)
   have := hB.add_mem_timeCone ht h' h
   rwa [sub_add_sub_cancel] at this
 
+/-- Chronological precedence is transitive. -/
 theorem chron_trans (ht : Timelike B t) (h : Chron B t x y) (h' : Chron B t y z) :
     Chron B t x z := hB.chron_of_chron_of_causalLE ht h h'.causalLE
 
