@@ -136,6 +136,103 @@ example : LinearEquiv.smulOfNeZero ℝ (ℝ × ℝ) 2 two_ne_zero ∉ lorentzGro
   simp only [LinearEquiv.smulOfNeZero_apply, form] at this
   norm_num at this
 
+/-! ### Time orientation -/
+
+/-- Two vectors into the future have the same orientation, also if they move apart. A vector into
+the future and one into the past have not. -/
+example : SameOrientation (minkowski ℝ) (2, 1) (3, -1) ∧
+    SameOrientation (minkowski ℝ) (-2, 1) (-3, 1) ∧
+    ¬ SameOrientation (minkowski ℝ) (2, 1) (-3, 1) := by
+  simp only [SameOrientation, form]; norm_num
+
+/-- For the timelike vectors of the plane it means that the times have the same sign. -/
+example {u v : ℝ × ℝ} (hu : Timelike (minkowski ℝ) u) (hv : Timelike (minkowski ℝ) v) :
+    SameOrientation (minkowski ℝ) u v ↔ 0 < u.1 * v.1 := by
+  rw [Timelike, form] at hu hv
+  rw [SameOrientation, form]
+  have h : (u.2 * v.2) ^ 2 < (u.1 * v.1) ^ 2 := by
+    have h0 := mul_lt_mul'' (sub_pos.1 hu) (sub_pos.1 hv) (mul_self_nonneg _) (mul_self_nonneg _)
+    linarith [mul_mul_mul_comm u.2 u.2 v.2 v.2, mul_mul_mul_comm u.1 u.1 v.1 v.1,
+      sq (u.2 * v.2), sq (u.1 * v.1)]
+  have h1 := sq_lt_sq.1 h
+  constructor
+  · intro h2
+    by_contra! h3
+    rw [abs_of_nonpos h3] at h1
+    linarith [neg_abs_le (u.2 * v.2)]
+  · intro h2
+    rw [abs_of_pos h2] at h1
+    linarith [le_abs_self (u.2 * v.2)]
+
+/-! ### The group of boosts -/
+
+/-- The boosts of the plane, as a homomorphism from the rapidities. -/
+noncomputable abbrev boosts : Multiplicative ℝ →* lorentzGroup (minkowski ℝ) :=
+  boostHom isLorentzian.isSymm frame
+
+theorem cosh_log_two : Real.cosh (Real.log 2) = 5 / 4 := by
+  rw [Real.cosh_log two_pos]; norm_num
+
+theorem sinh_log_two : Real.sinh (Real.log 2) = 3 / 4 := by
+  rw [Real.sinh_log two_pos]; norm_num
+
+/-- The boost with rapidity `log 2` has velocity 3/5 and Lorentz factor 5/4. -/
+theorem boosts_log_two (v : ℝ × ℝ) : (boosts (.ofAdd (Real.log 2)) : (ℝ × ℝ) ≃ₗ[ℝ] ℝ × ℝ) v =
+    (5 / 4 * v.1 + 3 / 4 * v.2, 3 / 4 * v.1 + 5 / 4 * v.2) := by
+  rw [boostHom_apply, boost_apply, form, form, cosh_log_two, sinh_log_two]
+  ext <;> simp <;> ring
+
+/-- Its square, computed in the group, is the boost with rapidity `log 4`: it takes the observer at
+rest to `(17/8, 15/8)`, which is `cosh (log 4)` and `sinh (log 4)`. The inverse is the boost in the
+opposite direction. -/
+example : (boosts (.ofAdd (Real.log 2)) ^ 2 : lorentzGroup (minkowski ℝ)).1 e = (17 / 8, 15 / 8) ∧
+    (Real.cosh (Real.log 4), Real.sinh (Real.log 4)) = ((17 / 8, 15 / 8) : ℝ × ℝ) ∧
+    ((boosts (.ofAdd (Real.log 2)))⁻¹ : lorentzGroup (minkowski ℝ)).1 e = (5 / 4, -(3 / 4)) := by
+  have key (g : lorentzGroup (minkowski ℝ))
+      (hg : ∀ v, g.1 v = (5 / 4 * v.1 + 3 / 4 * v.2, 3 / 4 * v.1 + 5 / 4 * v.2)) :
+      (g ^ 2).1 e = (17 / 8, 15 / 8) ∧ (g⁻¹).1 e = (5 / 4, -(3 / 4)) := by
+    constructor
+    · rw [pow_two]
+      change g.1 (g.1 e) = _
+      rw [hg, hg]; norm_num
+    · change g.1.symm e = _
+      rw [LinearEquiv.symm_apply_eq, hg]; norm_num
+  obtain ⟨h1, h2⟩ := key _ boosts_log_two
+  refine ⟨h1, ?_, h2⟩
+  rw [Real.cosh_log four_pos, Real.sinh_log four_pos]; norm_num
+
+/-- Not every Lorentz transformation of the plane is a boost: the reversal of space takes `e` to
+itself, so it would have rapidity zero, but it is not the identity. -/
+example : ¬ Function.Surjective boosts := by
+  intro h
+  let r : (ℝ × ℝ) ≃ₗ[ℝ] ℝ × ℝ := (LinearEquiv.refl ℝ ℝ).prodCongr (LinearEquiv.neg ℝ)
+  have hr : ∀ v, r v = (v.1, -v.2) := fun v => rfl
+  obtain ⟨φ, hφ⟩ := h ⟨r, fun u v => by rw [hr, hr, form, form]; ring⟩
+  have hφ' (v : ℝ × ℝ) : boost (minkowski ℝ) e n φ.toAdd v = r v :=
+    congrArg (fun f : lorentzGroup (minkowski ℝ) => f.1 v) hφ
+  have h1 := congrArg Prod.snd (hφ' n)
+  rw [boost_right frame, hr] at h1
+  have h2 := Real.cosh_pos φ.toAdd
+  simp at h1
+  linarith
+
+/-- The equivalence `boostEquiv` in coordinates. Its inverse has the opposite rapidity. -/
+example (φ t x : ℝ) :
+    boostEquiv isLorentzian.isSymm frame φ (t, x) =
+      (Real.cosh φ * t + Real.sinh φ * x, Real.sinh φ * t + Real.cosh φ * x) ∧
+    (boostEquiv isLorentzian.isSymm frame φ).symm (t, x) =
+      (Real.cosh φ * t - Real.sinh φ * x, Real.cosh φ * x - Real.sinh φ * t) := by
+  have key : ∀ t x, boostEquiv isLorentzian.isSymm frame φ (t, x) =
+      (Real.cosh φ * t + Real.sinh φ * x, Real.sinh φ * t + Real.cosh φ * x) := fun t x => by
+    rw [boostEquiv_apply, boost_apply, form, form]
+    ext <;> simp <;> ring
+  refine ⟨key t x, (LinearEquiv.symm_apply_eq _).2 ?_⟩
+  rw [key]
+  have h := Real.cosh_sq φ
+  ext
+  · linear_combination (-t) * h
+  · linear_combination (-x) * h
+
 /-! ### Zeeman's theorem fails with one dimension of space -/
 
 /-- In the coordinates `t + x` and `t - x` this map takes the cube of the first one. -/

@@ -56,10 +56,12 @@ noncomputable def minkowski : BilinForm ℝ (ℝ × E) :=
 
 variable {E}
 
+/-- The Minkowski form is the product of the times minus the inner product of the positions. -/
 @[simp]
 theorem minkowski_apply (u v : ℝ × E) : minkowski E u v = u.1 * v.1 - ⟪u.2, v.2⟫ := by
   simp [minkowski]
 
+/-- The interval: the square of the time minus the square of the distance. -/
 theorem minkowski_self (v : ℝ × E) : minkowski E v v = v.1 ^ 2 - ‖v.2‖ ^ 2 := by
   rw [minkowski_apply, real_inner_self_eq_norm_sq, ← sq]
 
@@ -79,9 +81,11 @@ variable (E) in
 /-- The unit vector in the direction of time. -/
 theorem timelike_one_zero : Timelike (minkowski E) (1, 0) := by simp [Timelike]
 
+/-- A vector is timelike if its space part is shorter than its time part. -/
 theorem timelike_minkowski_iff {v : ℝ × E} : Timelike (minkowski E) v ↔ ‖v.2‖ < |v.1| := by
   rw [Timelike, minkowski_self, sub_pos, sq_lt_sq, abs_norm]
 
+/-- A nonzero vector is null if its space part is as long as its time part. -/
 theorem null_minkowski_iff {v : ℝ × E} : Null (minkowski E) v ↔ v ≠ 0 ∧ ‖v.2‖ = |v.1| := by
   rw [Null, minkowski_self, sub_eq_zero, sq_eq_sq_iff_abs_eq_abs, abs_norm, eq_comm (a := ‖v.2‖)]
 
@@ -102,13 +106,18 @@ theorem mem_causalCone_minkowski {v : ℝ × E} :
   have h1 := (norm_nonneg _).trans h
   rw [abs_of_nonneg h1]; exact ⟨h, h1⟩
 
+/-- The event `x` chronologically precedes `y` if something slower than light can get from `x` to
+`y`. -/
 theorem chron_minkowski_iff {x y : ℝ × E} :
     Chron (minkowski E) (1, 0) x y ↔ ‖y.2 - x.2‖ < y.1 - x.1 := mem_timeCone_minkowski
 
+/-- The event `x` causally precedes `y` if something not faster than light can get from `x` to
+`y`. -/
 theorem causalLE_minkowski_iff {x y : ℝ × E} :
     CausalLE (minkowski E) (1, 0) x y ↔ ‖y.2 - x.2‖ ≤ y.1 - x.1 := mem_causalCone_minkowski
 
 variable (E) in
+/-- The time cone of Minkowski space is open. -/
 theorem isOpen_timeCone_minkowski : IsOpen (timeCone (minkowski E) (1, 0)) := by
   have : timeCone (minkowski E) (1, 0) = {v : ℝ × E | ‖v.2‖ < v.1} :=
     Set.ext fun _ => mem_timeCone_minkowski

@@ -48,9 +48,11 @@ and so on up to `x n`. -/
 noncomputable def properTime (B : BilinForm ℝ V) (x : ℕ → V) (n : ℕ) : ℝ :=
   ∑ i ∈ Finset.range n, length B (x (i + 1) - x i)
 
+/-- A worldline without pieces has proper time zero. -/
 @[simp]
 theorem properTime_zero : properTime B x 0 = 0 := rfl
 
+/-- One more piece adds its length to the proper time. -/
 theorem properTime_succ :
     properTime B x (n + 1) = properTime B x n + length B (x (n + 1) - x n) :=
   Finset.sum_range_succ _ _

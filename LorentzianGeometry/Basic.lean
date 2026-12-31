@@ -66,13 +66,17 @@ def Causal (B : BilinForm ℝ V) (v : V) : Prop := v ≠ 0 ∧ 0 ≤ B v v
 
 variable {B : BilinForm ℝ V} {u v w : V}
 
+/-- A timelike vector is not zero. -/
 theorem Timelike.ne_zero (h : Timelike B v) : v ≠ 0 := by
   rintro rfl; simp [Timelike] at h
 
+/-- Timelike vectors are causal. -/
 theorem Timelike.causal (h : Timelike B v) : Causal B v := ⟨h.ne_zero, h.le⟩
 
+/-- Null vectors are causal. -/
 theorem Null.causal (h : Null B v) : Causal B v := ⟨h.1, h.2.ge⟩
 
+/-- A causal vector is timelike or null. -/
 theorem causal_iff : Causal B v ↔ Timelike B v ∨ Null B v := by
   refine ⟨fun h => ?_, fun h => h.elim (·.causal) (·.causal)⟩
   rcases h.2.lt_or_eq with h' | h'
@@ -89,17 +93,22 @@ theorem Causal.not_spacelike (h : Causal B v) : ¬ Spacelike B v := by
   rintro (h' | h')
   exacts [h.1 h', h'.not_ge h.2]
 
+/-- The vectors that are not spacelike are the causal ones. -/
 theorem not_spacelike : ¬ Spacelike B v ↔ Causal B v :=
   ⟨(spacelike_or_causal B v).resolve_left, Causal.not_spacelike⟩
 
+/-- No vector is both timelike and null. -/
 theorem Timelike.not_null (h : Timelike B v) : ¬ Null B v := fun h' => h.ne' h'.2
 
+/-- The square of a multiple: the factor comes out squared. -/
 theorem sq_smul (c : ℝ) : B (c • v) (c • v) = c ^ 2 * B v v := by
   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]; ring
 
+/-- A nonzero multiple of a timelike vector is timelike, also with a negative factor. -/
 theorem Timelike.smul {c : ℝ} (hc : c ≠ 0) (h : Timelike B v) : Timelike B (c • v) := by
   rw [Timelike, sq_smul]; exact mul_pos (by positivity) h
 
+/-- A nonzero multiple of a null vector is null. -/
 theorem Null.smul {c : ℝ} (hc : c ≠ 0) (h : Null B v) : Null B (c • v) :=
   ⟨smul_ne_zero hc h.1, by rw [sq_smul, h.2, mul_zero]⟩
 
@@ -110,6 +119,7 @@ theorem sq_comb (hB : B.IsSymm) (a b : ℝ) (u v : V) :
   simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, hB.eq v u]
   ring
 
+/-- The square of a sum, for a symmetric form. -/
 theorem sq_add (hB : B.IsSymm) (u v : V) :
     B (u + v) (u + v) = B u u + 2 * B u v + B v v := by
   simpa using sq_comb hB 1 1 u v
@@ -119,6 +129,7 @@ namespace IsLorentzian
 variable (hB : IsLorentzian B)
 include hB
 
+/-- A Lorentzian form is symmetric. -/
 theorem symm (u v : V) : B u v = B v u := hB.isSymm.eq u v
 
 /-- The orthogonal complement of any timelike vector is negative definite. So the vector `e` in the
@@ -139,6 +150,7 @@ theorem neg_of_orthogonal (hu : Timelike B u) (h : B u v = 0) (hv : v ≠ 0) : B
   have h2 : 0 ≤ (-B e u) ^ 2 * B v v := mul_nonneg (sq_nonneg _) hv'
   linarith
 
+/-- A vector orthogonal to a timelike vector is spacelike or zero. -/
 theorem spacelike_of_orthogonal (hu : Timelike B u) (h : B u v = 0) : Spacelike B v :=
   or_iff_not_imp_left.2 (hB.neg_of_orthogonal hu h)
 

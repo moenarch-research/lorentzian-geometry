@@ -54,36 +54,48 @@ noncomputable def length (B : BilinForm ℝ V) (v : V) : ℝ := √(B v v)
 
 variable {B : BilinForm ℝ V} {t u v w : V}
 
+/-- The time cone of `t` consists of the timelike vectors with the time orientation of `t`. -/
 theorem mem_timeCone : v ∈ timeCone B t ↔ Timelike B v ∧ SameOrientation B t v := Iff.rfl
 
+/-- The time cone is contained in the causal cone. -/
 theorem timeCone_subset_causalCone : timeCone B t ⊆ causalCone B t := fun _ h => ⟨h.1.le, h.2.le⟩
 
+/-- A timelike vector lies in its own time cone. -/
 theorem self_mem_timeCone (ht : Timelike B t) : t ∈ timeCone B t := ⟨ht, ht⟩
 
+/-- The zero vector belongs to every causal cone. -/
 @[simp]
 theorem zero_mem_causalCone : (0 : V) ∈ causalCone B t := by simp [causalCone]
 
+/-- The zero vector belongs to no time cone. -/
 theorem zero_notMem_timeCone : (0 : V) ∉ timeCone B t := by simp [timeCone]
 
+/-- The time cone is closed under multiplication by positive numbers. -/
 theorem smul_mem_timeCone {c : ℝ} (hc : 0 < c) (h : v ∈ timeCone B t) : c • v ∈ timeCone B t := by
   refine ⟨Timelike.smul hc.ne' h.1, ?_⟩
   rw [map_smul, smul_eq_mul]; exact mul_pos hc h.2
 
+/-- The causal cone is closed under multiplication by numbers that are not negative. -/
 theorem smul_mem_causalCone {c : ℝ} (hc : 0 ≤ c) (h : v ∈ causalCone B t) :
     c • v ∈ causalCone B t := by
   refine ⟨?_, ?_⟩
   · rw [sq_smul]; exact mul_nonneg (sq_nonneg c) h.1
   · rw [map_smul, smul_eq_mul]; exact mul_nonneg hc h.2
 
+/-- No length is negative. -/
 theorem length_nonneg (v : V) : 0 ≤ length B v := Real.sqrt_nonneg _
 
+/-- The square of the length is `B v v`, if this number is not negative. -/
 theorem sq_length (h : 0 ≤ B v v) : length B v ^ 2 = B v v := Real.sq_sqrt h
 
+/-- Timelike vectors have positive length. -/
 theorem Timelike.length_pos (h : Timelike B v) : 0 < length B v := Real.sqrt_pos.2 h
 
+/-- The zero vector has length zero. -/
 @[simp]
 theorem length_zero : length B 0 = 0 := by simp [length]
 
+/-- Lengths scale with factors that are not negative. -/
 theorem length_smul {c : ℝ} (hc : 0 ≤ c) (v : V) : length B (c • v) = c * length B v := by
   rw [length, sq_smul, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc, length]
 
@@ -139,6 +151,7 @@ theorem sameOrientation_or (hu : Timelike B u) (hv : Timelike B v) :
   · exact .inr ⟨by simpa [SameOrientation] using h, h.not_gt⟩
   · exact .inl ⟨h, by simpa [SameOrientation] using h.le⟩
 
+/-- Having the same time orientation is transitive for timelike vectors. -/
 theorem sameOrientation_trans (hu : Timelike B u) (hv : Timelike B v) (hw : Timelike B w)
     (huv : SameOrientation B u v) (hvw : SameOrientation B v w) : SameOrientation B u w :=
   hB.pos_of_mem hv ⟨hu, by rwa [hB.symm]⟩ ⟨hw.le, hvw.le⟩ hw.ne_zero
@@ -157,9 +170,11 @@ theorem timeCone_eq (ht : Timelike B t) (hu : u ∈ timeCone B t) : timeCone B u
   exact ⟨fun h => ⟨h.1, hB.sameOrientation_trans ht hu.1 h.1 hu.2 h.2⟩, fun h =>
     ⟨h.1, hB.pos_of_mem ht hu (timeCone_subset_causalCone h) (Timelike.ne_zero h.1)⟩⟩
 
+/-- If `u` lies in the time cone of `t`, then `t` lies in the time cone of `u`. -/
 theorem mem_timeCone_comm (ht : Timelike B t) (hu : u ∈ timeCone B t) : t ∈ timeCone B u :=
   ⟨ht, by rw [hB.symm]; exact hu.2⟩
 
+/-- The causal cone depends only on the time orientation. -/
 theorem causalCone_eq (ht : Timelike B t) (hu : u ∈ timeCone B t) :
     causalCone B u = causalCone B t := by
   have key : ∀ {t u}, Timelike B t → u ∈ timeCone B t → causalCone B t ⊆ causalCone B u :=
@@ -182,11 +197,13 @@ theorem add_mem_causalCone (ht : Timelike B t) (hu : u ∈ causalCone B t)
   rw [sq_add hB.isSymm]
   linarith [hu.1, hv.1]
 
+/-- The time cone of a timelike vector is convex. -/
 theorem convex_timeCone (ht : Timelike B t) : Convex ℝ (timeCone B t) := by
   refine convex_iff_forall_pos.2 fun u hu v hv a b ha hb _ => ?_
   exact hB.add_mem_timeCone ht (smul_mem_timeCone ha hu)
     (timeCone_subset_causalCone (smul_mem_timeCone hb hv))
 
+/-- The causal cone of a timelike vector is convex. -/
 theorem convex_causalCone (ht : Timelike B t) : Convex ℝ (causalCone B t) :=
   fun _ hu _ hv _ _ ha hb _ =>
     hB.add_mem_causalCone ht (smul_mem_causalCone ha hu) (smul_mem_causalCone hb hv)
