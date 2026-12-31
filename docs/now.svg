@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" width="560" height="480" role="img" aria-label="Two lines through the turn: on the way out it is simultaneous with year 3.2 at home, on the way back with year 6.8">
+<path d="M145.4 430.0L154.6 430.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 392.0L154.6 392.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 354.0L154.6 354.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 316.0L154.6 316.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 278.0L154.6 278.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 240.0L154.6 240.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 202.0L154.6 202.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 164.0L154.6 164.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 126.0L154.6 126.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 88.0L154.6 88.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 50.0L154.6 50.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M150.0 430.0L150.0 50.0" stroke="var(--ink)" stroke-width="4" fill="none"/>
+<path d="M150.0 430.0L264.0 240.0" stroke="var(--mark)" stroke-width="4" fill="none"/>
+<path d="M264.0 240.0L150.0 50.0" stroke="var(--mark)" stroke-width="4" fill="none"/>
+<path d="M150.0 308.4L324.8 203.5" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<path d="M150.0 171.6L324.8 276.5" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+<circle cx="264.0" cy="240.0" r="5" fill="var(--ink)"/>
+<circle cx="150.0" cy="308.4" r="5" fill="var(--accent)"/>
+<circle cx="150.0" cy="171.6" r="5" fill="var(--accent)"/>
+<text x="136.0" y="313.4" style="text-anchor:end;fill:var(--accent);font-size:15px">3.2 years</text>
+<text x="136.0" y="176.6" style="text-anchor:end;fill:var(--accent);font-size:15px">6.8 years</text>
+<text x="332.8" y="208.5" style="text-anchor:start;fill:var(--accent);font-size:15px">“now” on the way out</text>
+<text x="332.8" y="281.5" style="text-anchor:start;fill:var(--accent);font-size:15px">“now” on the way back</text>
+<text x="278.0" y="245.0" style="text-anchor:start;fill:var(--ink);font-size:15px">turn</text>
+</svg>

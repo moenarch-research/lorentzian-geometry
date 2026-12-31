@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" width="560" height="480" role="img" aria-label="Space-time diagram of the journey: home from year 0 to 10, the traveller out to 3 light years and back">
+<path d="M150 430L309.6 270.4" stroke="var(--accent)" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+<path d="M145.4 430.0L154.6 430.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 392.0L154.6 392.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 354.0L154.6 354.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 316.0L154.6 316.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 278.0L154.6 278.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 240.0L154.6 240.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 202.0L154.6 202.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 164.0L154.6 164.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 126.0L154.6 126.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 88.0L154.6 88.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M145.4 50.0L154.6 50.0" stroke="var(--soft)" stroke-width="1.2" fill="none"/>
+<path d="M150.0 430.0L150.0 50.0" stroke="var(--ink)" stroke-width="4" fill="none"/>
+<path d="M150.0 430.0L264.0 240.0" stroke="var(--mark)" stroke-width="4" fill="none"/>
+<path d="M264.0 240.0L150.0 50.0" stroke="var(--mark)" stroke-width="4" fill="none"/>
+<circle cx="150.0" cy="430.0" r="5" fill="var(--ink)"/>
+<circle cx="264.0" cy="240.0" r="5" fill="var(--ink)"/>
+<circle cx="150.0" cy="50.0" r="5" fill="var(--ink)"/>
+<text x="164.0" y="448.0" style="text-anchor:start;fill:var(--ink);font-size:15px">departure (0, 0)</text>
+<text x="278.0" y="245.0" style="text-anchor:start;fill:var(--ink);font-size:15px">turn (5, 3)</text>
+<text x="164.0" y="46.0" style="text-anchor:start;fill:var(--ink);font-size:15px">reunion (10, 0)</text>
+<text x="134.0" y="236.0" style="text-anchor:end;fill:var(--ink);font-size:15px">at home:</text>
+<text x="134.0" y="255.0" style="text-anchor:end;fill:var(--ink);font-size:15px">10 years</text>
+<text x="476.8" y="464.0" style="text-anchor:middle;fill:var(--soft);font-size:13.5px">space →</text>
+<text x="51.2" y="55.0" style="text-anchor:middle;fill:var(--soft);font-size:13.5px">time ↑</text>
+<text x="190" y="298.2" style="fill:var(--mark);font-size:15px">4 years</text>
+<text x="190" y="191.79999999999998" style="fill:var(--mark);font-size:15px">4 years</text>
+<text x="319.6" y="278.4" style="text-anchor:start;fill:var(--accent);font-size:15px">light</text>
+</svg>

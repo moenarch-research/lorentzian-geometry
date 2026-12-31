@@ -4,6 +4,8 @@
 
 Causal structure and Lorentz transformations of Minkowski space, in Lean 4 on top of Mathlib.
 
+**[Tour with examples](https://moenarch-research.github.io/lorentzian-geometry/)** · [all definitions and theorems](https://moenarch-research.github.io/lorentzian-geometry/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -57,6 +59,14 @@ Events are vectors, so the affine space is not a separate type. An observer is a
 The proof of Zeeman’s theorem uses only vectors and order. It does not assume that the map is linear or continuous. In dimension two the statement is false, and the tests contain a counterexample. The theorem is also attributed to A. D. Alexandrov, who announced it in 1950 and proved it with V. V. Ovchinnikova in 1953.
 
 Not covered: the case of equality for continuously differentiable worldlines, curved spacetimes, electrodynamics, the topology of the Lorentz group, and spinors.
+
+## Related work
+
+* [Physlib](https://github.com/leanprover-community/physlib) is a large library of physics. It covers special relativity in coordinates, for a time and `d` dimensions of space: the Lorentz group with boosts and rotations, its connection with `SL(2, ℂ)`, tensors, spinors, proper time, the reversed Cauchy–Schwarz and triangle inequalities with their equality cases, and the twin paradox with an instantaneous turn and for one smooth journey. For calculations in physics it is the right choice. This library works with arbitrary Lorentzian forms, without coordinates and in any dimension. Its subject is the causal order, up to Zeeman’s theorem.
+* [formal-papers](https://github.com/google-deepmind/formal-papers), a large collection of formalised papers, treats curved space-times: Lorentzian metrics on smooth manifolds, causal curves, Cauchy surfaces and global hyperbolicity. This library has only the flat case.
+* [atg-special-relativity](https://github.com/amazedsaint/atg-special-relativity) is about triangles of light signals in flat and curved space-time, and has a proof that maps preserving the interval are Lorentz transformations.
+
+We searched GitHub for a Lean proof of Zeeman’s or Alexandrov’s theorem on the causal order and found no other one.
 
 ## Checks
 
