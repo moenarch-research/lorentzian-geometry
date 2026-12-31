@@ -1,0 +1,26 @@
+name = "LorentzianGeometry"
+version = "0.1.0"
+description = "Causal structure and Lorentz transformations of Minkowski space"
+keywords = ["geometry", "special relativity", "Minkowski space", "Lorentz group"]
+homepage = "https://github.com/moenarch-research/lorentzian-geometry"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["LorentzianGeometry"]
+testDriver = "LorentzianGeometryTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "LorentzianGeometry"
+
+[[lean_lib]]
+name = "LorentzianGeometryTest"
+globs = ["LorentzianGeometryTest.+"]
